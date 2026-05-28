@@ -61,7 +61,6 @@ class OrdersDatabase:
             messagebox.showwarning("Ошибка", "Заявка с таким ID не найдена!")
             return
         
-        # Исправленная логика удаления
         del self.orders_db[order_id]
         self.save_orders()  # Сохраняем изменения
 
@@ -113,7 +112,6 @@ class EditOrderWindow(Toplevel):
         self.problem_entry.grid(row=2, column=1, pady=5)
         
         Label(frame, text="Статус:", font=("Arial", 10), fg="white", bg="#2B3856").grid(row=3, column=0, sticky=E)
-        # Используем Combobox вместо OptionMenu
         self.status_combobox = ttk.Combobox(frame, values=[
             "Новая заявка",
             "Диагностика выполнена",
@@ -195,7 +193,7 @@ class MainApplication(Tk):
         menu_frame = Frame(self, bg="#2B3856")
         menu_frame.pack(pady=10)
         
-        # Уменьшенные кнопки с фиксированными размерами
+        # Кнопки управления
         Button(menu_frame, text="Создать", command=self.open_create_order_window, font=("Arial", 10), width=10, bg="#4CAF50", fg="white").pack(side=LEFT, padx=5)
         Button(menu_frame, text="Изменить", command=self.edit_order, font=("Arial", 10), width=10, bg="#FFC107", fg="black").pack(side=LEFT, padx=5)
         Button(menu_frame, text="Удалить", command=self.delete_order, font=("Arial", 10), width=10, bg="#F44336", fg="white").pack(side=LEFT, padx=5)
@@ -204,7 +202,7 @@ class MainApplication(Tk):
     
     def create_orders_list(self):
         # Таблица с заявками
-        self.orders_text = Text(self, height=15, width=60, font=("Arial", 7))  # Уменьшенный шрифт
+        self.orders_text = Text(self, height=15, width=60, font=("Arial", 7))  
         self.orders_text.pack(padx=10, pady=10)
         self.orders_text.tag_configure("header", justify="center")
         self.orders_text.tag_configure("separator", justify="center")
@@ -243,7 +241,7 @@ class MainApplication(Tk):
             return
         
         try:
-            order_id = str(int(order_id))  # Приводим к строке для совместимости с ключами словаря
+            order_id = str(int(order_id))  
         except ValueError:
             messagebox.showwarning("Ошибка", "ID должен быть числом!")
             return
